@@ -1,0 +1,245 @@
+{
+ "note": "60 public B2B SaaS websites picked by hand to cover eight software categories that buy B2B attribution. Picked by category, not by how good their tracking looked. Domains are inputs only; the page and the reports refer to each site by category and number. Five sites first picked were swapped before scoring: four were already running the attribution platform a new onboarding would install, and one domain now serves the same merged company site as another.",
+ "sites": [
+  [
+   "outreach.io",
+   "Sales tools"
+  ],
+  [
+   "salesloft.com",
+   "Sales tools"
+  ],
+  [
+   "chilipiper.com",
+   "Sales tools"
+  ],
+  [
+   "lusha.com",
+   "Sales tools"
+  ],
+  [
+   "vidyard.com",
+   "Sales tools"
+  ],
+  [
+   "attio.com",
+   "Sales tools"
+  ],
+  [
+   "avoma.com",
+   "Sales tools"
+  ],
+  [
+   "close.com",
+   "Sales tools"
+  ],
+  [
+   "apollo.io",
+   "Sales tools"
+  ],
+  [
+   "highspot.com",
+   "Sales tools"
+  ],
+  [
+   "unbounce.com",
+   "Marketing tools"
+  ],
+  [
+   "instapage.com",
+   "Marketing tools"
+  ],
+  [
+   "userpilot.com",
+   "Marketing tools"
+  ],
+  [
+   "appcues.com",
+   "Marketing tools"
+  ],
+  [
+   "pendo.io",
+   "Marketing tools"
+  ],
+  [
+   "typeform.com",
+   "Marketing tools"
+  ],
+  [
+   "wistia.com",
+   "Marketing tools"
+  ],
+  [
+   "storylane.io",
+   "Marketing tools"
+  ],
+  [
+   "bizzabo.com",
+   "Marketing tools"
+  ],
+  [
+   "livestorm.co",
+   "Marketing tools"
+  ],
+  [
+   "lattice.com",
+   "HR and people"
+  ],
+  [
+   "cultureamp.com",
+   "HR and people"
+  ],
+  [
+   "deel.com",
+   "HR and people"
+  ],
+  [
+   "remote.com",
+   "HR and people"
+  ],
+  [
+   "bamboohr.com",
+   "HR and people"
+  ],
+  [
+   "personio.com",
+   "HR and people"
+  ],
+  [
+   "leapsome.com",
+   "HR and people"
+  ],
+  [
+   "rippling.com",
+   "HR and people"
+  ],
+  [
+   "greenhouse.com",
+   "HR and people"
+  ],
+  [
+   "gusto.com",
+   "HR and people"
+  ],
+  [
+   "tipalti.com",
+   "Finance"
+  ],
+  [
+   "spendesk.com",
+   "Finance"
+  ],
+  [
+   "navan.com",
+   "Finance"
+  ],
+  [
+   "ramp.com",
+   "Finance"
+  ],
+  [
+   "brex.com",
+   "Finance"
+  ],
+  [
+   "payhawk.com",
+   "Finance"
+  ],
+  [
+   "pandadoc.com",
+   "Finance"
+  ],
+  [
+   "ironcladapp.com",
+   "Finance"
+  ],
+  [
+   "vanta.com",
+   "Security"
+  ],
+  [
+   "drata.com",
+   "Security"
+  ],
+  [
+   "secureframe.com",
+   "Security"
+  ],
+  [
+   "snyk.io",
+   "Security"
+  ],
+  [
+   "tines.com",
+   "Security"
+  ],
+  [
+   "postman.com",
+   "Developer and data"
+  ],
+  [
+   "launchdarkly.com",
+   "Developer and data"
+  ],
+  [
+   "retool.com",
+   "Developer and data"
+  ],
+  [
+   "hex.tech",
+   "Developer and data"
+  ],
+  [
+   "fivetran.com",
+   "Developer and data"
+  ],
+  [
+   "hightouch.com",
+   "Developer and data"
+  ],
+  [
+   "airbyte.com",
+   "Developer and data"
+  ],
+  [
+   "sentry.io",
+   "Developer and data"
+  ],
+  [
+   "productboard.com",
+   "Product analytics"
+  ],
+  [
+   "amplitude.com",
+   "Product analytics"
+  ],
+  [
+   "mixpanel.com",
+   "Product analytics"
+  ],
+  [
+   "fullstory.com",
+   "Product analytics"
+  ],
+  [
+   "front.com",
+   "Work and support"
+  ],
+  [
+   "gorgias.com",
+   "Work and support"
+  ],
+  [
+   "airtable.com",
+   "Work and support"
+  ],
+  [
+   "clickup.com",
+   "Work and support"
+  ],
+  [
+   "calendly.com",
+   "Work and support"
+  ]
+ ]
+}

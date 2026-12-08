@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pre-kickoff tracking audit</title>
+<meta name="description" content="/*DESC*/">
+<style>
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:40em}
+.head h1{margin:40px 0 14px}
+.head .lead{max-width:40em}
+/* the readiness board: switch, verdict, counts, unit tiles, unit detail */
+.board{margin:32px 0 0;border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden;scroll-margin-top:24px}
+.bar-top{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;padding:16px 24px;border-bottom:1px solid var(--rule)}
+.seg{display:flex;width:fit-content;max-width:100%;gap:2px;padding:3px;border:1px solid var(--rule);border-radius:999px;background:var(--paper)}
+.seg button{min-height:38px;padding:0 18px;border:0;border-radius:999px;background:transparent;color:var(--ink-2);font:500 15px/1 var(--sans);cursor:pointer;white-space:nowrap}
+.seg button:hover{color:var(--ink)}
+.seg button[aria-checked=true]{background:var(--ink);color:var(--paper)}
+.cap{margin:0;color:var(--ink-2);font-size:15px}
+.vline{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:22px 24px 6px}
+.vline h2{all:unset;display:block;font:400 34px/1.1 var(--serif)}
+.vline p{grid-column:1/-1;margin:0;font-size:17px;max-width:46em}
+.gate{justify-self:end;display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:999px;font:500 13px/1 var(--mono);letter-spacing:.06em;white-space:nowrap}
+.gate.nogo{background:var(--ink);color:var(--paper)}
+.gate.go{background:var(--green-wash);color:var(--green)}
+.tally{padding:18px 24px 22px}
+.stack{display:flex;gap:4px;height:22px}
+.stack i{flex:1 1 0;border-radius:4px;transition:background-color .3s var(--ease)}
+.k-web{background:var(--ink)}
+.k-fix{background:repeating-linear-gradient(135deg,var(--ink) 0 1.5px,transparent 1.5px 6px);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.k-ready{background:var(--green)}
+.counts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:14px}
+.counts div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:10px;align-items:baseline}
+.counts b{grid-row:span 2;font:400 36px/1 var(--serif)}
+.counts .lab{display:flex;align-items:center;gap:8px;font:500 13px/1.3 var(--mono);letter-spacing:.04em}
+.counts .lab i{width:12px;height:12px;border-radius:3px;flex:none}
+.counts span:last-child{color:var(--ink-2);font-size:14px;line-height:1.35}
+.counts .zero b{color:var(--ink-2)}
+.campuses{border-top:1px solid var(--rule);padding:6px 24px 22px}
+.campus h3{display:flex;align-items:baseline;gap:10px;margin:18px 0 10px;font:400 20px/1.2 var(--serif)}
+.campus h3 span{font:400 13px/1 var(--mono);color:var(--ink-2)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(186px,1fr));gap:10px}
+button.tile{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:8px;min-height:0;padding:0 14px 12px;border:1px solid var(--rule);border-radius:12px;background:var(--paper);color:var(--ink);text-align:left;font:inherit;font-weight:400;overflow:hidden;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s var(--ease)}
+button.tile::before{content:"";display:block;height:5px;margin:0 -14px 4px}
+button.tile.t-web::before{background:var(--ink)}
+button.tile.t-fix::before{background:repeating-linear-gradient(90deg,var(--ink) 0 8px,transparent 8px 12px)}
+button.tile.t-ready::before{background:var(--green)}
+button.tile:hover{border-color:var(--ink);transform:translateY(-2px)}
+button.tile[aria-expanded=true]{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink)}
+.tile .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.tile .code{font:400 12.5px/1 var(--mono);color:var(--ink-2)}
+.tile .name{font:400 18px/1.2 var(--serif);min-height:2.4em}
+.tile .nums{margin-top:auto;display:flex;gap:16px;font-size:13px;color:var(--ink-2)}
+.tile .nums b{font:400 22px/1 var(--serif);color:var(--ink);margin-right:5px}
+.tile .nums .z b{color:var(--ink-2)}
+.badge.fixes{border-style:dashed}
+.badge{min-height:24px;padding:0 10px;font-size:11.5px}
+.tile .name{min-height:0}
+.detail{border-top:1px solid var(--rule);padding:18px 24px 22px;background:var(--paper)}
+.detail h3{margin:0 0 6px;font:400 22px/1.2 var(--serif)}
+.detail .hint{margin:0;color:var(--ink-2);font-size:15px}
+.dgrid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:28px;margin-top:12px}
+.dgrid h4{margin:0 0 8px;font:500 13px/1.3 var(--sans)}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:5.2em minmax(0,1fr);gap:4px 12px;padding:9px 0;border-top:1px solid var(--rule-soft);font-size:14.5px}
+.chk li:first-child{border-top:0}
+.chk .t{font-weight:500}
+.chk .w{color:var(--ink-2)}
+.st{display:inline-flex;align-items:center;justify-self:start;min-height:22px;padding:0 8px;border-radius:999px;border:1px solid var(--rule);font:500 11.5px/1 var(--mono)}
+.st.pass{background:var(--green-wash);color:var(--green);border-color:transparent}
+.st.warn{border:1px dashed var(--ink)}
+.st.fail{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.st.info,.st.unknown{color:var(--ink-2)}
+.pl{list-style:none;margin:0;padding:0;counter-reset:p}
+.pl li{counter-increment:p;padding:10px 0 10px 30px;border-top:1px solid var(--rule-soft);position:relative;font-size:15px}
+.pl li:first-child{border-top:0}
+.pl li::before{content:counter(p);position:absolute;left:0;top:10px;font:400 18px/1 var(--serif)}
+.pl .m{display:block;color:var(--ink-2);font:400 12.5px/1.5 var(--mono);margin-top:3px}
+.qs{margin:8px 0 0;padding-left:18px;font-size:15px}
+.sum1{font-size:15px;margin:0 0 6px}
+/* coverage grid */
+.cov{border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;padding:18px 20px;overflow-x:auto}
+.cov table{border-collapse:separate;border-spacing:3px;font-variant-numeric:tabular-nums}
+.cov th{font:400 13px/1.2 var(--sans);color:var(--ink-2);text-align:left;white-space:nowrap;padding-right:10px}
+.cov td{width:11px;height:14px;border-radius:3px;padding:0}
+.cov td.pass{background:var(--green)}
+.cov td.warn{background:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px var(--ink)}
+.cov td.fail{background:var(--ink)}
+.cov td.unknown,.cov td.na{background:var(--paper);box-shadow:inset 0 0 0 1px var(--rule)}
+.cov td.share{width:auto;padding-left:10px;font:400 13px/1 var(--mono);color:var(--ink-2);white-space:nowrap}
+.cov .gl{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:12px;color:var(--ink-2);font-size:13px}
+.cov .gl span{display:inline-flex;align-items:center;gap:7px}
+.cov .gl i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.top3{list-style:none;margin:0;padding:0}
+.top3 li{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--rule-soft)}
+.top3 li:first-child{border-top:0}
+.top3 b{font:300 34px/1 var(--serif)}
+.top3 .t{font-weight:500}
+.top3 .w{color:var(--ink-2);font-size:15px}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:56px;align-items:start}
+.content h2{scroll-margin-top:24px}
+.side{position:sticky;top:24px;margin-top:64px;display:grid;gap:22px;font-size:14px;color:var(--ink-2)}
+.side h3{margin:0 0 6px;font:500 13px/1.3 var(--sans);color:var(--ink)}
+.side p{margin:0}
+.side nav a{display:block;padding:5px 0;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--rule-soft)}
+.side nav a:hover{color:var(--ink)}
+.side pre{font-size:12px;margin:6px 0 0}
+.note{color:var(--ink-2);font-size:15px;max-width:44em;margin-top:14px}
+.pt{font-size:17px;max-width:42em}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--rule);border-radius:16px;background:#f7f7f5;overflow:hidden}
+.stats div{padding:18px 20px;font-size:14px;color:var(--ink-2);line-height:1.4}
+.stats div+div{border-left:1px solid var(--rule)}
+.stats b{display:block;font:300 32px/1.1 var(--serif);color:var(--ink);margin-bottom:6px}
+@media (max-width:1000px){
+ .layout{grid-template-columns:minmax(0,1fr);gap:0}
+ .side{position:static;margin-top:48px}
+ .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .stats div:nth-child(3){border-left:0}
+ .stats div:nth-child(n+3){border-top:1px solid var(--rule)}
+ .dgrid{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:700px){
+ .bar-top,.vline,.tally,.campuses,.detail,.legend{padding-left:16px;padding-right:16px}
+ .vline h2{font-size:28px}
+ .counts{grid-template-columns:1fr;gap:10px}
+ .tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+}
+</style>
+</head>
+<body>
+<main>
+<div class="head">
+<h1>Pre-kickoff tracking audit</h1>
+<p class="lead">Visits a new customer's public website as a first-time visitor before an attribution onboarding kickoff, checks what the tags, cookie banner, demo form and internal links do to the visitor's source, and writes the punch list for the first call.</p>
+</div>
+
+<section class="board" id="board" aria-labelledby="verdict-h">
+  <div class="bar-top">
+    <div class="seg" role="radiogroup" aria-label="Which sites to show">
+      <button type="button" role="radio" aria-checked="true" data-v="all">All sites</button>
+      <button type="button" role="radio" aria-checked="false" data-v="Web team first" tabindex="-1">Web team first</button>
+      <button type="button" role="radio" aria-checked="false" data-v="Fix first" tabindex="-1">Fix first</button>
+      <button type="button" role="radio" aria-checked="false" data-v="Ready for kickoff" tabindex="-1">Ready</button>
+    </div>
+    <p class="cap" id="cap"></p>
+  </div>
+  <div class="vline" aria-live="polite"><h2 id="verdict-h"></h2><p id="takeaway"></p></div>
+  <div class="tally"><div class="stack" id="stack" aria-hidden="true"></div><div class="counts" id="counts"></div></div>
+  <div class="campuses" id="tiles"></div>
+  <div class="detail" id="siteDetail" aria-live="polite"></div>
+</section>
+
+<div class="layout">
+<div class="content">
+<h2 id="common">What breaks attribution most often</h2>
+<ol class="top3" id="top"></ol>
+
+<h2 id="grid">Every site, every check</h2>
+<p class="note" style="margin-top:0">One column per site, ordered by readiness score. Hover a square for the site and check.</p>
+<div class="cov" id="cov"></div>
+
+<h2 id="punch">How the punch list is written</h2>
+<p class="pt" id="pltext"></p>
+<div class="stats" id="plstats"></div>
+
+<h2 id="checks-h">What it checks</h2>
+<div class="scroll"><table><thead><tr><th>Check</th><th>Why it matters for attribution</th><th>Who fixes it</th></tr></thead><tbody id="checks"></tbody></table></div>
+</div>
+<aside class="side" aria-label="About this build">
+  <nav aria-label="On this page"><a href="#board">Readiness board</a><a href="#common">What breaks most often</a><a href="#grid">Every site, every check</a><a href="#punch">How the punch list is written</a><a href="#checks-h">What it checks</a></nav>
+  <div><h3>Data</h3><p id="datanote"></p></div>
+  <div><h3>Run it yourself</h3><p>Python 3.12, Playwright Chromium, an Anthropic API key for the punch lists.</p><pre>pip install -r requirements.txt
+playwright install chromium
+python scripts/crawl.py
+python scripts/assess.py
+python scripts/punchlists.py
+python scripts/build_demo.py</pre></div>
+  <div><a class="pill" href="https://github.com/pg2342-hub/kickoff-tracking-audit">Code on GitHub</a></div>
+</aside>
+</div>
+</main>
+<script>
+const D = /*DATA*/null;
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const TIERS = ["Web team first","Fix first","Ready for kickoff"];
+const KEY = {"Web team first":"web","Fix first":"fix","Ready for kickoff":"ready"};
+const MEANS = {"Web team first":"score under 55: needs site changes before data is worth checking",
+               "Fix first":"55 to 79: one or two fixes before kickoff","Ready for kickoff":"80 or more"};
+const badge = t => `<span class="badge ${t=="Ready for kickoff"?"go":t=="Fix first"?"fixes":"no-go"}">${t=="Ready for kickoff"?"READY":t=="Fix first"?"FIX FIRST":"WEB TEAM"}</span>`;
+let view="all", sel=null;
+const seg=[...document.querySelectorAll(".seg button")];
+function show(v){view=v;seg.forEach(b=>{const on=b.dataset.v==v;b.setAttribute("aria-checked",String(on));b.tabIndex=on?0:-1;});render();}
+seg.forEach((b,i)=>{b.addEventListener("click",()=>show(b.dataset.v));
+  b.addEventListener("keydown",e=>{if(!["ArrowLeft","ArrowRight","ArrowUp","ArrowDown"].includes(e.key))return;
+    e.preventDefault();const n=seg[(i+(e.key=="ArrowLeft"||e.key=="ArrowUp"?seg.length-1:1))%seg.length];show(n.dataset.v);n.focus();});});
+function render(){
+  const S=D.sites, cnt={}; TIERS.forEach(t=>cnt[t]=S.filter(s=>s.tier==t).length);
+  document.getElementById("cap").textContent=D.cap;
+  document.getElementById("verdict-h").textContent=D.headline;
+  document.getElementById("takeaway").innerHTML=D.takeaway;
+  document.getElementById("stack").innerHTML=TIERS.flatMap(t=>Array(cnt[t]).fill(`<i class="k-${KEY[t]}"></i>`)).join("");
+  seg.forEach(b=>{if(b.dataset.v!="all")b.hidden=!cnt[b.dataset.v];});
+  document.getElementById("counts").innerHTML=TIERS.filter(t=>cnt[t]).map(t=>`<div class="${cnt[t]?"":"zero"}"><b>${cnt[t]}</b><span class="lab"><i class="k-${KEY[t]}"></i>${t}</span><span>${MEANS[t]}</span></div>`).join("");
+  const shown=S.filter(s=>view=="all"||s.tier==view);
+  const cats=[]; shown.forEach(s=>{let c=cats.find(x=>x.name==s.category); if(!c)cats.push(c={name:s.category,sites:[]}); c.sites.push(s);});
+  document.getElementById("tiles").innerHTML=cats.map(c=>`<div class="campus"><h3>${esc(c.name)} <span>${c.sites.length} site${c.sites.length==1?"":"s"}</span></h3><div class="tiles">${c.sites.map(s=>{
+    const f=s.checks.filter(x=>x.scored&&x.status=="fail").length, w=s.checks.filter(x=>x.scored&&x.status=="warn").length;
+    return `<button type="button" class="tile t-${KEY[s.tier]}" data-s="${s.site_id}" aria-expanded="${sel==s.site_id}" aria-controls="siteDetail">
+      <span class="top"><span class="code">${s.site_id}</span>${badge(s.tier)}</span>
+      <span class="name">${s.score} / 100</span>
+      <span class="nums"><span class="${f?"":"z"}"><b>${f}</b>fail</span><span class="${w?"":"z"}"><b>${w}</b>warn</span></span></button>`;}).join("")}</div></div>`).join("")
+    + (D.unreach_note?`<p class="note">${esc(D.unreach_note)}</p>`:"");
+  document.querySelectorAll("button.tile").forEach(b=>b.addEventListener("click",()=>{sel=sel==b.dataset.s?null:b.dataset.s;render();}));
+  const det=document.getElementById("siteDetail");
+  const s=S.find(x=>x.site_id==sel);
+  if(!s){det.innerHTML=`<p class="hint">Select a site to see its checks and the punch list written for its kickoff.</p>`;return;}
+  const pl=s.punch||{};
+  det.innerHTML=`<h3>${s.site_id}, ${esc(s.category)} ${badge(s.tier)}</h3><p class="hint">Readiness ${s.score} / 100. Select the site again to close.</p>
+   <div class="dgrid"><div><h4>Checks</h4><ul class="chk">${s.checks.map(c=>`<li><span class="st ${c.status}">${c.status}</span><span><span class="t">${esc(c.title)}</span><br><span class="w">${esc(c.note)}</span></span></li>`).join("")}</ul></div>
+   <div><h4>Punch list for the kickoff</h4>${pl.summary?`<p class="sum1">${esc(pl.summary)}</p>`:""}<ol class="pl">${(pl.items||[]).map(i=>`<li>${esc(i.action)}<span class="m">${esc(i.owner)} · ${esc(i.when)}</span></li>`).join("")}</ol>
+   ${(pl.questions||[]).length?`<h4 style="margin-top:16px">Ask in discovery</h4><ul class="qs">${pl.questions.map(q=>`<li>${esc(q)}</li>`).join("")}</ul>`:""}</div></div>`;
+}
+function statics(){
+  document.getElementById("top").innerHTML=D.top.map(t=>`<li><b>${t.n}</b><span><span class="t">${esc(t.title)}</span><br><span class="w">${esc(t.why)}</span></span></li>`).join("");
+  const order=[...D.sites].sort((a,b)=>a.score-b.score);
+  const rows=D.checks.filter(c=>c.scored).map(c=>{const n=order.filter(s=>{const x=s.checks.find(y=>y.id==c.id);return x&&x.status!="pass"&&x.status!="unknown";}).length;
+    return `<tr><th scope="row">${esc(c.title)}</th>${order.map(s=>{const x=s.checks.find(y=>y.id==c.id)||{status:"na"};return `<td class="${x.status}" title="${s.site_id}: ${esc(c.title)}, ${x.status}"></td>`;}).join("")}<td class="share">${n} of ${order.length} need work</td></tr>`;}).join("");
+  document.getElementById("cov").innerHTML=`<table aria-label="Coverage grid: checks by site">${rows}</table><div class="gl"><span><i style="background:var(--green)"></i>Pass</span><span><i style="background:repeating-linear-gradient(135deg,var(--ink) 0 1px,transparent 1px 4px);box-shadow:inset 0 0 0 1px var(--ink)"></i>Warn</span><span><i style="background:var(--ink)"></i>Fail</span><span><i style="box-shadow:inset 0 0 0 1px var(--rule);background:var(--paper)"></i>Could not tell</span></div>`;
+  document.getElementById("pltext").innerHTML=D.pltext;
+  document.getElementById("plstats").innerHTML=D.plstats.map(x=>`<div><b>${x[0]}</b>${esc(x[1])}</div>`).join("");
+  document.getElementById("checks").innerHTML=D.checks.map(c=>`<tr><td>${esc(c.title)}</td><td>${esc(c.why)}</td><td>${esc(c.owner)}</td></tr>`).join("");
+  document.getElementById("datanote").textContent=D.datanote;
+}
+statics(); render();
+</script>
+</body>
+</html>

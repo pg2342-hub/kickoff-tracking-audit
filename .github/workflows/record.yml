@@ -1,0 +1,48 @@
+name: record
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: "crawl, punch, page, or all"
+        default: all
+permissions:
+  contents: write
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -r requirements.txt
+      - name: visit every site
+        if: inputs.steps == 'all' || inputs.steps == 'crawl'
+        run: |
+          playwright install --with-deps chromium
+          python scripts/crawl.py
+      - name: score
+        if: inputs.steps == 'all' || inputs.steps == 'crawl'
+        run: python scripts/assess.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: punch lists
+        if: inputs.steps == 'all' || inputs.steps == 'punch'
+        run: python scripts/punchlists.py
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      - name: demo page
+        run: python scripts/build_demo.py
+      - name: commit and publish
+        if: always()
+        run: |
+          git config user.name "Pranav Gudise"
+          git config user.email "273664482+pg2342-hub@users.noreply.github.com"
+          git add runs/findings.json docs
+          if [ -f runs/punchlists.json ]; then git add runs/punchlists.json; fi
+          git commit -m "Record site visits, scores, punch lists and demo page" || echo "no change"
+          git push
+          if [ -f docs/index.html ]; then
+            c=$(git commit-tree "$(git rev-parse HEAD:docs)" -m "Publish the demo page")
+            git push origin "$c:refs/heads/gh-pages" --force
+          fi
